@@ -1,3 +1,8 @@
+variable "org_domain" {
+  description = "GCP organization domain."
+  type        = string
+}
+
 variable "org_project_id" {
   description = "Project ID suffix."
   type        = string

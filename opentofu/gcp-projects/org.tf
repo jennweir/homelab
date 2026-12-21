@@ -1,3 +1,7 @@
+data "google_organization" "org" {
+  domain = "${var.org_domain}"
+}
+
 resource "google_project" "org" {
   name                = "${var.org_project_name}"
   project_id          = "${var.org_project_id}"
@@ -21,5 +25,13 @@ resource "google_project_iam_member" "project_org_browser" {
 
   project = google_project.org.project_id
   role    = "roles/browser"
+  member  = "user:${each.value}"
+}
+
+resource "google_project_iam_member" "storage_objects_get" {
+  for_each = toset([var.user1, var.user2, var.user3])
+
+  project = google_project.org.project_id
+  role    = "roles/storage.bucketViewer"
   member  = "user:${each.value}"
 }
