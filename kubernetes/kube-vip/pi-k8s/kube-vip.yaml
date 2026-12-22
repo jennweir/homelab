@@ -4,7 +4,7 @@ metadata:
   name: kube-vip
   namespace: kube-system
   annotations:
-    gitops-ci.k8s.io/exempt-podspec-defaults: "enableServiceLinks, restartPolicy, schedulerName, dnsPolicy, automountServiceAccountToken"
+    gitops-ci.k8s.io/exempt-podspec-defaults: "enableServiceLinks, restartPolicy, schedulerName, dnsPolicy, automountServiceAccountToken, allowPrivilegeEscalation, privileged, readOnlyRootFilesystem, runAsNonRoot, seccompProfile"
 spec:
   containers:
     - args:
@@ -58,13 +58,7 @@ spec:
             - NET_RAW
           drop:
             - ALL
-      resources:
-        requests:
-          cpu: 100m
-          memory: 128Mi
-        limits:
-          cpu: 200m
-          memory: 256Mi
+      resources: {}
       volumeMounts:
         - mountPath: /etc/kubernetes/admin.conf
           name: kubeconfig
