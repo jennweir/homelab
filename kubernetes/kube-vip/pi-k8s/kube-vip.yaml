@@ -6,6 +6,11 @@ metadata:
   annotations:
     gitops-ci.k8s.io/exempt-podspec-defaults: "enableServiceLinks, restartPolicy, schedulerName, dnsPolicy, automountServiceAccountToken, allowPrivilegeEscalation, privileged, readOnlyRootFilesystem, runAsNonRoot, seccompProfile"
 spec:
+  automountServiceAccountToken: false
+  dnsPolicy: ClusterFirstWithHostNet
+  enableServiceLinks: false
+  restartPolicy: Always
+  schedulerName: default-scheduler
   containers:
     - args:
         - manager
@@ -52,13 +57,25 @@ spec:
       imagePullPolicy: IfNotPresent
       name: kube-vip
       securityContext:
+        allowPrivilegeEscalation: false
+        privileged: false
+        readOnlyRootFilesystem: true
+        runAsNonRoot: false
+        seccompProfile:
+          type: RuntimeDefault
         capabilities:
           add:
             - NET_ADMIN
             - NET_RAW
           drop:
             - ALL
-      resources: {}
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 200m
+          memory: 256Mi
       volumeMounts:
         - mountPath: /etc/kubernetes/admin.conf
           name: kubeconfig
