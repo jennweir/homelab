@@ -17,7 +17,7 @@ jobs:
   k8s-gitops-ci:
     runs-on: ubuntu-24.04
     container:
-      image: ghcr.io/arthurvardevanyan/k8s-gitops-ci:0.66.3@sha256:32bf36b4614eea3b6b30749e004f95f5890fecd287fb81a358c44238b4d288c6
+      image: ghcr.io/arthurvardevanyan/k8s-gitops-ci:0.66.4
     steps:
       - uses: actions/checkout@v7.0.1
         with:
