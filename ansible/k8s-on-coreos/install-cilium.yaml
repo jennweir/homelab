@@ -5,7 +5,7 @@
   vars:
     cilium_manifest_src: "{{ playbook_dir }}/../../kubernetes/cilium/overlays/k8s/cilium.yaml"
     remote_manifest: /etc/kubernetes/cilium.yaml
-    control_plane_endpoint: <KUBE_VIP_CONTROL_PLANE_VIP>:6443
+    control_plane_endpoint: KUBE_VIP_CONTROL_PLANE_VIP:6443
     expected_pod_cidr: 172.16.0.0/12
 
   pre_tasks:

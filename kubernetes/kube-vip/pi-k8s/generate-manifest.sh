@@ -6,7 +6,7 @@ set -o pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUTPUT_FILE="${SCRIPT_DIR}/kube-vip.yaml"
 KVVERSION="v1.3.1"
-VIP="<KUBE_VIP_CONTROL_PLANE_VIP>"
+VIP="KUBE_VIP_CONTROL_PLANE_VIP"
 INTERFACE="eth0"
 TEMP_FILE="$(mktemp)"
 NORMALIZED_FILE="$(mktemp)"

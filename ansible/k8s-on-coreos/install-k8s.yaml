@@ -214,7 +214,7 @@
   gather_facts: false
   serial: 1
   vars:
-    control_plane_endpoint: <KUBE_VIP_CONTROL_PLANE_VIP>:6443
+    control_plane_endpoint: KUBE_VIP_CONTROL_PLANE_VIP:6443
     pod_network_cidr: 172.16.0.0/12
   tasks:
     - name: Check whether the first control plane is already initialized

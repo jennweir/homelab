@@ -35,7 +35,7 @@ helm template cilium cilium/cilium --version 1.20.3 \
     --set gatewayAPI.enabled=true \
     --set l2announcements.enabled=true \
     --api-versions='gateway.networking.k8s.io/v1/GatewayClass' \
-    --set "k8sServiceHost=<KUBE_VIP_CONTROL_PLANE_VIP>" \
+    --set "k8sServiceHost=KUBE_VIP_CONTROL_PLANE_VIP" \
     --set k8sServicePort=6443 \
     | sed '/helm.sh\/chart:/d' \
     > "${TEMP_FILE}"

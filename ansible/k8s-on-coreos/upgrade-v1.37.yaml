@@ -137,7 +137,7 @@
   gather_facts: false
   serial: 1
   vars:
-    control_plane_endpoint: <KUBE_VIP_CONTROL_PLANE_VIP>:6443
+    control_plane_endpoint: KUBE_VIP_CONTROL_PLANE_VIP:6443
     target_version: "1.37.0"
   tasks:
     - name: Check whether the first control-plane is already at the target
@@ -213,7 +213,7 @@
   gather_facts: false
   serial: 1
   vars:
-    control_plane_endpoint: <KUBE_VIP_CONTROL_PLANE_VIP>:6443
+    control_plane_endpoint: KUBE_VIP_CONTROL_PLANE_VIP:6443
   tasks:
     - name: Wait for the control plane endpoint to answer
       ansible.builtin.wait_for:

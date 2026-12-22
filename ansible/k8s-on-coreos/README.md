@@ -75,7 +75,7 @@ The playbook:
   Fedora CoreOS nodes.
 - Reboots nodes one at a time.
 - Starts CRI-O and enables kubelet.
-- Installs the kube-vip static pod manifest for control-plane VIP `<KUBE_VIP_CONTROL_PLANE_VIP>`.
+- Installs the kube-vip static pod manifest for control-plane VIP `KUBE_VIP_CONTROL_PLANE_VIP`.
 - Verifies the Kubernetes binaries and CRI-O socket.
 - Initializes the first inventory host and joins the remaining hosts as control planes.
 
