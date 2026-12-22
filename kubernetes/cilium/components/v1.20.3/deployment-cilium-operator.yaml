@@ -33,6 +33,9 @@ spec:
       securityContext:
         seccompProfile:
           type: RuntimeDefault
+      enableServiceLinks: false
+      schedulerName: default-scheduler
+      dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: cilium-operator
           image: quay.io/cilium/operator-generic:v1.20.3@sha256:efdd8d89d6d8f63d21a065fa2f9e17614a2b3ac9371b221af9355f63829e2dbc
@@ -96,9 +99,21 @@ spec:
               readOnly: true
           securityContext:
             allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            privileged: false
+            runAsNonRoot: false
+            seccompProfile:
+              type: RuntimeDefault
             capabilities:
               drop:
                 - ALL
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
           terminationMessagePolicy: FallbackToLogsOnError
       hostNetwork: true
       hostUsers: true

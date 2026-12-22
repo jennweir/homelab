@@ -29,6 +29,9 @@ spec:
           type: Unconfined
         seccompProfile:
           type: Unconfined
+      enableServiceLinks: false
+      schedulerName: default-scheduler
+      dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: cilium-agent
           image: quay.io/cilium/cilium:v1.20.3@sha256:95cfa5c2427cc6b452c00908778d0566311f572589284af949d06a013db1a849
@@ -144,6 +147,12 @@ spec:
               hostPort: 4244
               protocol: TCP
           securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            privileged: false
+            runAsNonRoot: false
+            seccompProfile:
+              type: Unconfined
             seLinuxOptions:
               level: s0
               type: spc_t
@@ -164,6 +173,13 @@ spec:
                 - SYSLOG
               drop:
                 - ALL
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              cpu: 200m
+              memory: 1Gi
           terminationMessagePolicy: FallbackToLogsOnError
           volumeMounts:
             - name: envoy-sockets
@@ -223,11 +239,24 @@ spec:
               mountPath: /tmp
           terminationMessagePolicy: FallbackToLogsOnError
           securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            privileged: false
+            runAsNonRoot: false
+            seccompProfile:
+              type: Unconfined
             capabilities:
               add:
                 - NET_ADMIN
               drop:
                 - ALL
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
         - name: mount-cgroup
           image: quay.io/cilium/cilium:v1.20.3@sha256:95cfa5c2427cc6b452c00908778d0566311f572589284af949d06a013db1a849
           imagePullPolicy: IfNotPresent
@@ -250,6 +279,12 @@ spec:
               mountPath: /hostbin
           terminationMessagePolicy: FallbackToLogsOnError
           securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            privileged: false
+            runAsNonRoot: false
+            seccompProfile:
+              type: Unconfined
             seLinuxOptions:
               level: s0
               type: spc_t
@@ -260,6 +295,13 @@ spec:
                 - SYS_PTRACE
               drop:
                 - ALL
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
         - name: apply-sysctl-overwrites
           image: quay.io/cilium/cilium:v1.20.3@sha256:95cfa5c2427cc6b452c00908778d0566311f572589284af949d06a013db1a849
           imagePullPolicy: IfNotPresent
@@ -280,6 +322,12 @@ spec:
               mountPath: /hostbin
           terminationMessagePolicy: FallbackToLogsOnError
           securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            privileged: false
+            runAsNonRoot: false
+            seccompProfile:
+              type: Unconfined
             seLinuxOptions:
               level: s0
               type: spc_t
@@ -290,6 +338,13 @@ spec:
                 - SYS_PTRACE
               drop:
                 - ALL
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
         - name: mount-bpf-fs
           image: quay.io/cilium/cilium:v1.20.3@sha256:95cfa5c2427cc6b452c00908778d0566311f572589284af949d06a013db1a849
           imagePullPolicy: IfNotPresent
@@ -301,7 +356,22 @@ spec:
             - --
           terminationMessagePolicy: FallbackToLogsOnError
           securityContext:
+            allowPrivilegeEscalation: true
+            readOnlyRootFilesystem: false
             privileged: true
+            runAsNonRoot: false
+            seccompProfile:
+              type: Unconfined
+            capabilities:
+              add:
+                - SYS_ADMIN
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
           volumeMounts:
             - name: bpf-maps
               mountPath: /sys/fs/bpf
@@ -336,6 +406,12 @@ spec:
               value: "6443"
           terminationMessagePolicy: FallbackToLogsOnError
           securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            privileged: false
+            runAsNonRoot: false
+            seccompProfile:
+              type: Unconfined
             seLinuxOptions:
               level: s0
               type: spc_t
@@ -347,6 +423,13 @@ spec:
                 - SYS_RESOURCE
               drop:
                 - ALL
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
           volumeMounts:
             - name: bpf-maps
               mountPath: /sys/fs/bpf
@@ -368,6 +451,12 @@ spec:
               cpu: 100m
               memory: 10Mi
           securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            privileged: false
+            runAsNonRoot: false
+            seccompProfile:
+              type: Unconfined
             seLinuxOptions:
               level: s0
               type: spc_t
@@ -518,6 +607,9 @@ spec:
       securityContext:
         appArmorProfile:
           type: Unconfined
+      enableServiceLinks: false
+      schedulerName: default-scheduler
+      dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: cilium-envoy
           image: quay.io/cilium/cilium-envoy:v1.38.6-1791537840-00e749f11f69334c625e53fc1ce2fc6c7f34a51f@sha256:d6c8c0c91954d1885026d82a31b341f37dcd34a4b127fdaf1587e43ddd224cef
@@ -586,6 +678,12 @@ spec:
               containerPort: 9878
               protocol: TCP
           securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            privileged: false
+            runAsNonRoot: false
+            seccompProfile:
+              type: Unconfined
             seLinuxOptions:
               level: s0
               type: spc_t
@@ -595,6 +693,13 @@ spec:
                 - SYS_ADMIN
               drop:
                 - ALL
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 200m
+              memory: 512Mi
           terminationMessagePolicy: FallbackToLogsOnError
           volumeMounts:
             - name: envoy-sockets

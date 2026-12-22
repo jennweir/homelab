@@ -22,6 +22,10 @@ spec:
       serviceAccountName: external-secrets-cert-controller
       automountServiceAccountToken: true
       hostNetwork: false
+      enableServiceLinks: false
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      dnsPolicy: ClusterFirst
       containers:
         - name: cert-controller
           securityContext:
@@ -30,12 +34,20 @@ spec:
               drop:
                 - ALL
             readOnlyRootFilesystem: true
+            privileged: false
             runAsNonRoot: true
             runAsUser: 1000
             seccompProfile:
               type: RuntimeDefault
           image: ghcr.io/external-secrets/external-secrets:v2.12.0@sha256:7a3c4f7e038fa0f86a3172da19b9388f3f4d846e87e9994ee3474c5b72a9330d
           imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
           args:
             - certcontroller
             - --crd-requeue-interval=5m
@@ -89,6 +101,10 @@ spec:
       hostNetwork: false
       serviceAccountName: external-secrets-webhook
       automountServiceAccountToken: true
+      enableServiceLinks: false
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      dnsPolicy: ClusterFirst
       containers:
         - name: webhook
           securityContext:
@@ -97,12 +113,20 @@ spec:
               drop:
                 - ALL
             readOnlyRootFilesystem: true
+            privileged: false
             runAsNonRoot: true
             runAsUser: 1000
             seccompProfile:
               type: RuntimeDefault
           image: ghcr.io/external-secrets/external-secrets:v2.12.0@sha256:7a3c4f7e038fa0f86a3172da19b9388f3f4d846e87e9994ee3474c5b72a9330d
           imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
           args:
             - webhook
             - --port=10250
@@ -165,6 +189,10 @@ spec:
       serviceAccountName: external-secrets
       automountServiceAccountToken: true
       hostNetwork: false
+      enableServiceLinks: false
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      dnsPolicy: ClusterFirst
       containers:
         - name: external-secrets
           securityContext:
@@ -173,12 +201,20 @@ spec:
               drop:
                 - ALL
             readOnlyRootFilesystem: true
+            privileged: false
             runAsNonRoot: true
             runAsUser: 1000
             seccompProfile:
               type: RuntimeDefault
           image: ghcr.io/external-secrets/external-secrets:v2.12.0@sha256:7a3c4f7e038fa0f86a3172da19b9388f3f4d846e87e9994ee3474c5b72a9330d
           imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
           args:
             - --concurrent=1
             - --metrics-addr=:8080
@@ -188,4 +224,3 @@ spec:
             - containerPort: 8080
               protocol: TCP
               name: metrics
-      dnsPolicy: ClusterFirst
