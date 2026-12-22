@@ -3,6 +3,8 @@ kind: Pod
 metadata:
   name: kube-vip
   namespace: kube-system
+  annotations:
+    gitops-ci.k8s.io/exempt-podspec-defaults: "enableServiceLinks, restartPolicy, schedulerName, dnsPolicy, automountServiceAccountToken"
 spec:
   containers:
     - args:
@@ -17,7 +19,7 @@ spec:
             fieldRef:
               fieldPath: spec.nodeName
         - name: vip_interface
-          value: eno1
+          value: eth0
         - name: vip_subnet
           value: "32"
         - name: dns_mode
@@ -46,10 +48,9 @@ spec:
           value: KUBE_VIP_CONTROL_PLANE_VIP
         - name: prometheus_server
           value: :2112
-      image: ghcr.io/kube-vip/kube-vip:v1.3.1@sha256:sha256:1962f9daf226503f7e6b107f595cb28b7917fd2d0113957075e19a3e5a6c1e33
+      image: ghcr.io/kube-vip/kube-vip:v1.3.1@sha256:1962f9daf226503f7e6b107f595cb28b7917fd2d0113957075e19a3e5a6c1e33
       imagePullPolicy: IfNotPresent
       name: kube-vip
-      resources: {}
       securityContext:
         capabilities:
           add:
@@ -57,6 +58,13 @@ spec:
             - NET_RAW
           drop:
             - ALL
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 200m
+          memory: 256Mi
       volumeMounts:
         - mountPath: /etc/kubernetes/admin.conf
           name: kubeconfig
