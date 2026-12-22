@@ -13,12 +13,12 @@ acting on cluster, manifest, or Ansible changes. The companion file
 
 | Cluster | Distribution         | Nodes                        | Storage   | KUBECONFIG  |
 | ------- | -------------------- | ---------------------------- | --------- | ----------- |
-| k8s-lab | Kubernetes on CoreOS | 3 control-plane (`cp-1/2/3`) | Rook-Ceph | `.kube/lab` |
-| pi-lab  | operational          | 3 Raspberry Pis              | _(n/a)_   | _(n/a)_     |
+| k8s     | Kubernetes on CoreOS | 3 control-plane (`cp-1/2/3`) | Rook-Ceph | `.kube/k8s` |
+| pi-k8s  | operational          | 3 Raspberry Pis              | _(n/a)_   | _(n/a)_     |
 
-GitOps: ArgoCD reconciles `k8s/manifests/` into the active cluster. All
-Kustomize overlays under `k8s/manifests/` use the `lab` target for the k8s
-cluster. Overlay (`pi-lab`) is active for the pi-lab cluster.
+GitOps: ArgoCD reconciles `kubernetes/` into the active cluster. All
+Kustomize overlays under `kubernetes/` use the `k8s` target for the k8s
+cluster. Overlay (`pi-k8s`) is active for the pi-k8s cluster.
 
 ## Cluster Authentication
 
@@ -26,7 +26,7 @@ Export `KUBECONFIG` explicitly before any `kubectl`, `helm`, `kustomize`, or
 `argocd` invocation:
 
 ```bash
-export KUBECONFIG=.kube/lab   # repo-local; or ~/.kube/config
+export KUBECONFIG=.kube/k8s   # repo-local; or ~/.kube/config
 ```
 
 The kubeconfig grants **cluster-admin**. Caution rules:
@@ -36,7 +36,7 @@ The kubeconfig grants **cluster-admin**. Caution rules:
 - Confirm with the user before any mutating action: `apply`, `delete`,
   `patch`, `scale`, `drain`, `cordon`, `rollout restart`, `evict`.
 - Mutations to ArgoCD-managed resources are reverted on the next sync — the
-  correct fix is almost always a PR to `k8s/manifests/`, not a live
+  correct fix is almost always a PR to `kubernetes/`, not a live
   `kubectl` change.
 
 ## Cluster Services
@@ -50,19 +50,19 @@ The kubeconfig grants **cluster-admin**. Caution rules:
 | Storage             | Rook-Ceph                                                 |
 | Certificates / DNS  | cert-manager + Google Cloud DNS via GCP WIF               |
 | Secrets             | External Secrets Operator + Google Secrets Manager (GSM)  |
-| Authentication      | Azure AD OIDC (`k8s/manifests/platform/authentication/`)  |
+| Authentication      | Azure AD OIDC (`kubernetes/authentication/`)              |
 
 ## Repository Workflow
 
 ### Adding or editing a Kubernetes app
 
-1. Place manifests under `k8s/manifests/<scope>/<app>/{base,overlays/<target>}`
+1. Place manifests under `kubernetes/<app>/{base,overlays/<target>}`
    with a `kustomization.yaml` at each level.
 2. If deploying via ArgoCD, register the app as an `Application` resource under
-   `k8s/manifests/platform/argocd/applications/`.
-3. Run `k8s-gitops-ci kustomize-fix -dir k8s/manifests/<app>` to normalize
+   `kubernetes/argocd/applications/`.
+3. Run `k8s-gitops-ci kustomize-fix -dir kubernetes/<app>` to normalize
    field ordering and prepend the `---` document marker.
-4. Validate with `k8s-gitops-ci test --app k8s/manifests/<app> --cluster lab
+4. Validate with `k8s-gitops-ci test --app kubernetes/<app> --cluster k8s
 --disable-checks avp`.
 5. Follow manifest authoring rules: 2-space YAML indent, `---` document marker
    at top, `base/` holds the canonical resource, `overlays/<target>/` holds
@@ -70,7 +70,7 @@ The kubeconfig grants **cluster-admin**. Caution rules:
 
 ### Secrets
 
-- **Prefer [External Secrets Operator](k8s/manifests/platform/external-secrets-operator/) (ESO)**
+- **Prefer [External Secrets Operator](kubernetes/external-secrets-operator/) (ESO)**
   for any new secret: declare an `ExternalSecret` that pulls from Google
   Secrets Manager via GCP WIF. This keeps the secret reconciled, rotatable, and
   visible as a first-class Kubernetes resource.
@@ -82,24 +82,24 @@ The kubeconfig grants **cluster-admin**. Caution rules:
 
 ### OpenTofu
 
-- Active OpenTofu: `opentofu/k8s-lab/` — manages GCP WIF, Cloud DNS, and Azure
+- Active OpenTofu: `opentofu/k8s/` — manages GCP WIF, Cloud DNS, and Azure
   AD app registrations.
-- Active OpenTofu: `opentofu/pi-cluster/` — manages GCP WIF, Cloud DNS, and Azure AD app for the pi-lab cluster.
+- Active OpenTofu: `opentofu/pi-cluster/` — manages GCP WIF, Cloud DNS, and Azure AD app for the pi-k8s cluster.
 - State is stored in GCS backends. Authenticate with Application Default
   Credentials (`gcloud auth application-default login`); do not put credentials
   or tokens in the backend block.
 
 ### Ansible
 
-- Installation playbooks:
-  `k8s/installation/coreos-lab/ansible-playbooks/` (`install-k8s.yaml`,
-  `install-cilium.yaml`, `reset-k8s.yaml`).
-- Maintenance playbooks: `k8s/maintenance/coreos-lab/ansible-playbooks/`
-  (`upgrade-v1.37.yaml`).
+- CoreOS (k8s) playbooks:
+  `ansible/k8s-on-coreos/` (`install-k8s.yaml`, `install-cilium.yaml`,
+  `reset-k8s.yaml`, `upgrade-v1.37.yaml`).
+- Raspberry Pi OS (pi-k8s) playbook:
+  `ansible/k8s-on-raspberry-pi-os/` (`install-k8s.yaml`).
 - Inventory files live alongside playbooks as `inventory` or
   `inventory-*.template`.
-- Standard invocation:
-  `ansible-playbook -i k8s/installation/coreos-lab/ansible-playbooks/inventory k8s/installation/coreos-lab/ansible-playbooks/install-k8s.yaml`
+- Standard invocation (run from repo root, or `cd` into the playbook dir):
+  `ansible-playbook -i ansible/k8s-on-coreos/inventory ansible/k8s-on-coreos/install-k8s.yaml`
 
 ### CI Validation (k8s-gitops-ci)
 
@@ -107,7 +107,7 @@ The kubeconfig grants **cluster-admin**. Caution rules:
   are validated):
 
   ```bash
-  k8s-gitops-ci test --app k8s/manifests/<component> --cluster lab --disable-checks avp
+  k8s-gitops-ci test --app kubernetes/<component> --cluster k8s --disable-checks avp
   ```
 
 - **Full repo scan**:
@@ -119,7 +119,7 @@ The kubeconfig grants **cluster-admin**. Caution rules:
 - Always pass `--disable-checks avp` unless `VAULT_ADDR` and `VAULT_TOKEN` are
   exported — otherwise AVP placeholder resolution fails the overlay build with
   unrelated noise.
-- **Scoped validation**: `k8s-gitops-ci test --app k8s/manifests/<app> --cluster
+- **Scoped validation**: `k8s-gitops-ci test --app kubernetes/<app> --cluster
 lab --disable-checks avp` (repeatable; `--app` alone validates every overlay
   of that app, `--cluster` alone validates every app targeting that cluster).
 - Individual linters: `k8s-gitops-ci yamllint`, `k8s-gitops-ci shellcheck`,

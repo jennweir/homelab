@@ -1,0 +1,9 @@
+[coreos_k8s]
+# Replace these addresses and set the correct private key for this build.
+k8s-1 ansible_host=<host-IP-1> ansible_user=core ansible_ssh_private_key_file=~/.ssh/k8s-homelab-YYYYMMDD
+k8s-2 ansible_host=<host-IP-2>  ansible_user=core ansible_ssh_private_key_file=~/.ssh/k8s-homelab-YYYYMMDD
+k8s-3 ansible_host=<host-IP-3>  ansible_user=core ansible_ssh_private_key_file=~/.ssh/k8s-homelab-YYYYMMDD
+
+[coreos_k8s:vars]
+ansible_become=true
+ansible_python_interpreter=/usr/bin/python3

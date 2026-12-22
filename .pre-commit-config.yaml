@@ -32,7 +32,7 @@ repos:
         args: [--unsafe]
       - id: check-merge-conflict
       - id: detect-private-key
-        exclude: ^k8s/manifests/platform/external-secrets-operator/components/v2\.12\.0/customresourcedefinition\.yaml$
+        exclude: ^kubernetes/external-secrets-operator/components/v2\.12\.0/customresourcedefinition\.yaml$
 
   - repo: https://github.com/rbubley/mirrors-prettier
     rev: v3.9.6
