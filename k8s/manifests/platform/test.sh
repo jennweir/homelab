@@ -3,5 +3,6 @@
 # deviating from pod security best practices
 export EXEMPTIONS=(
   "check=podspec-defaults,kind=Pod,name=kube-vip"
-  "check=podspec-defaults,kind=DaemonSet,name=kube-flannel-ds"
+  "check=liveness-probe,kind=Pod,name=kube-vip"
+  "check=readiness-probe,kind=Pod,name=kube-vip"
 )
