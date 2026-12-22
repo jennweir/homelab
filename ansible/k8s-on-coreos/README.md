@@ -40,9 +40,7 @@ for the Cilium DaemonSet to roll out. It is safe to rerun. Regenerate
 
 ## Mark Nodes as Scheduleable Workers
 
-Once, all control plane nodes are `Ready`, label as workers to enable scheduling workloads.
-
-Apply the node labels/annotations from the repo's node manifest (if present in your checkout).
+Once, all control plane nodes are `Ready`, label appropriately to schedule workloads.
 
 ## Resetting nodes
 

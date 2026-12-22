@@ -21,5 +21,5 @@ spec:
     solvers:
       - dns01:
           cloudDNS:
-            project: coreos-k8s
-            hostedZoneName: homelab-zone
+            project: PROJECT_ID
+            hostedZoneName: ""
