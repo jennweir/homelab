@@ -2,11 +2,15 @@ data "google_organization" "org" {
   domain = "${var.org_domain}"
 }
 
+data "google_billing_account" "billing" {
+  display_name = "${var.billing_name}"
+}
+
 resource "google_project" "org" {
   name                = "${var.org_project_name}"
   project_id          = "${var.org_project_id}"
-  org_id              = "${var.org_id}"
-  billing_account     = "${var.billing_id}"
+  org_id              = data.google_organization.org.org_id
+  billing_account     = data.google_billing_account.billing.id
   auto_create_network = false
 }
 

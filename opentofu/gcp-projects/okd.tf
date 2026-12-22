@@ -1,8 +1,8 @@
 resource "google_project" "okd" {
   name                = "${var.okd_project_name}"
   project_id          = "${var.okd_project_id}"
-  org_id              = "${var.org_id}"
-  billing_account     = "${var.billing_id}"
+  org_id              = data.google_organization.org.org_id
+  billing_account     = data.google_billing_account.billing.id
   auto_create_network = false
 }
 
@@ -24,6 +24,7 @@ resource "google_project_iam_member" "project_okd_browser" {
   member  = "user:${each.value}"
 }
 
+# Read-only Access ------------------------------------------------------------
 resource "google_project_iam_member" "dns_viewer" {
   for_each = toset([var.user1, var.user2, var.user3])
 
@@ -37,5 +38,14 @@ resource "google_project_iam_member" "storage_viewer" {
 
   project = google_project.okd.project_id
   role    = "roles/storage.bucketViewer"
+  member  = "user:${each.value}"
+}
+
+# Admin Access ------------------------------------------------------------
+resource "google_project_iam_member" "storage_admin" {
+  for_each = toset([var.user1])
+
+  project = google_project.okd.project_id
+  role    = "roles/storage.admin"
   member  = "user:${each.value}"
 }

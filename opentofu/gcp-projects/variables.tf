@@ -3,6 +3,11 @@ variable "org_domain" {
   type        = string
 }
 
+variable "billing_name" {
+  description = "GCP billing account display name."
+  type        = string
+}
+
 variable "org_project_id" {
   description = "Project ID suffix."
   type        = string
@@ -20,11 +25,6 @@ variable "okd_project_id" {
 
 variable "okd_project_name" {
   description = "Project name."
-  type        = string
-}
-
-variable "org_id" {
-  description = "GCP organization ID."
   type        = string
 }
 
