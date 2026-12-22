@@ -3,7 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "k8s/**"
+      - "kubernetes/**"
+      - "okd/**"
       - "**.md"
       - "**.yaml"
       - "**.yml"
