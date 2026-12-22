@@ -533,7 +533,7 @@ spec:
             httpGet:
               host: 127.0.0.1
               path: /healthz
-              port: 9878
+              port: envoy-health
               scheme: HTTP
             failureThreshold: 105
             periodSeconds: 2
@@ -544,7 +544,7 @@ spec:
             httpGet:
               host: 127.0.0.1
               path: /healthz
-              port: 9878
+              port: envoy-health
               scheme: HTTP
             periodSeconds: 30
             successThreshold: 1
@@ -555,7 +555,7 @@ spec:
             httpGet:
               host: 127.0.0.1
               path: /healthz
-              port: 9878
+              port: envoy-health
               scheme: HTTP
             periodSeconds: 30
             successThreshold: 1
@@ -581,6 +581,9 @@ spec:
             - name: envoy-metrics
               containerPort: 9964
               hostPort: 9964
+              protocol: TCP
+            - name: envoy-health
+              containerPort: 9878
               protocol: TCP
           securityContext:
             seLinuxOptions:

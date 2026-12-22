@@ -20,7 +20,7 @@ spec:
     - name: envoy-metrics
       port: 9964
       protocol: TCP
-      targetPort: 9964
+      targetPort: envoy-metrics
 ---
 apiVersion: v1
 kind: Service
@@ -38,5 +38,5 @@ spec:
     - name: peer-service
       port: 443
       protocol: TCP
-      targetPort: 4244
+      targetPort: peer-service
   internalTrafficPolicy: Local
