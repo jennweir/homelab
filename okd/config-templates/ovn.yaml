@@ -1,0 +1,28 @@
+apiVersion: operator.openshift.io/v1
+kind: Network
+metadata:
+  name: cluster
+spec:
+  clusterNetwork:
+    - cidr: 10.151.128.0/18
+      hostPrefix: 23
+    - cidr: fd1e:b788:e63c:1200::/56
+      hostPrefix: 64
+  serviceNetwork:
+    - 10.151.192.0/20
+    - fd1e:b788:e63c:1920::/112
+  defaultNetwork:
+    type: OVNKubernetes
+    ovnKubernetesConfig:
+      ipv4:
+        internalJoinSubnet: 10.151.11.0/24
+        internalTransitSwitchSubnet: 10.151.12.0/24
+      ipv6:
+        internalJoinSubnet: fd1e:b788:e63c:0011::/64
+        internalTransitSwitchSubnet: fd1e:b788:e63c:0012::/64
+      gatewayConfig:
+        ipv4:
+          internalMasqueradeSubnet: 10.151.13.0/24
+        ipv6:
+          internalMasqueradeSubnet: fd1e:b788:e63c:0013::/125
+      mtu: 8900

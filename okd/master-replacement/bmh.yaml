@@ -1,0 +1,22 @@
+apiVersion: metal3.io/v1alpha1
+kind: BareMetalHost
+metadata:
+  labels:
+    installer.openshift.io/role: control-plane
+  name: okd-1
+  namespace: openshift-machine-api
+spec:
+  automatedCleaningMode: disabled
+  bmc:
+    address: ""
+    credentialsName: ""
+    disableCertificateVerification: true
+  bootMACAddress: "98:b7:85:25:a7:db"
+  bootMode: UEFI
+  externallyProvisioned: true
+  online: true
+  rootDeviceHints:
+    wwn: "0x################"
+  userData:
+    name: master-user-data-managed
+    namespace: openshift-machine-api
