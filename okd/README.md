@@ -26,27 +26,33 @@ Hardware specifications and architectural diagrams can be found in this homelab 
 ./okd/baremetal-inception.sh
 ```
 
+The script downloads the OKD release tools into a temporary work directory, verifies their checksums, injects the pull secret and SSH public key into a copy of `okd/config-templates/`, and prints the work directory path on completion.
+
 ### Copy generated agent-based installer image to USBs
+
+Use the `AGENT ISO` path printed by `baremetal-inception.sh`.
 
 ```sh
 # Linux
 lsblk
 umount /dev/sdX
-sudo dd if=agent.x86_64.iso of=/dev/sdX bs=1M status=progress
+sudo dd if="$AGENT_ISO" of=/dev/sdX bs=1M status=progress
 sync
 
 # Mac
 diskutil list
 diskutil unmountDisk /dev/diskN
-sudo dd if=okd/config-templates/agent.x86_64.iso of=/dev/rdiskN bs=1m status=progress
+sudo dd if="$AGENT_ISO" of=/dev/rdiskN bs=1m status=progress
 diskutil eject /dev/diskN
 ```
 
 ### Watch install after booting from usb
 
+Use the work directory path printed by `baremetal-inception.sh` (referred to as `$WORK_DIR` below).
+
 ```sh
-./openshift-install --dir=./"${CONFIG_TEMPLATE_DIR}" agent wait-for bootstrap-complete
-./openshift-install --dir=./"${CONFIG_TEMPLATE_DIR}" agent wait-for install-complete
+"$WORK_DIR/openshift-install" --dir="${WORK_DIR}/config" agent wait-for bootstrap-complete
+"$WORK_DIR/openshift-install" --dir="${WORK_DIR}/config" agent wait-for install-complete
 ```
 
 > Since rendezvous host refused to pivot with an inability to GET the api vip at port 22623 to obtain its ignition file from the machine config server, completed a master "replacement" by joining the last control plane node manually
