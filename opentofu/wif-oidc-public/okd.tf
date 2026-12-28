@@ -1,6 +1,6 @@
 resource "google_storage_bucket" "okd_wif_oidc_issuer" {
   project = data.google_project.wif_oidc_public.project_id
-  name = "${var.okd_wif_oidc_issuer_bucket}"
+  name = var.okd_wif_oidc_issuer_bucket
   location = "US"
   force_destroy = false
   public_access_prevention = "inherited"
@@ -33,17 +33,17 @@ resource "google_storage_bucket_iam_member" "okd_oidc_issuer_public_access" {
 
 resource "google_iam_workload_identity_pool" "okd_pool" {
   project                   = data.google_project.wif_oidc_public.project_id
-  workload_identity_pool_id = "${var.okd_wif_pool}"
+  workload_identity_pool_id = var.okd_wif_pool
   display_name              = "OKD wif pool"
   description               = "Kubernetes cluster workload identity pool for workload identity federation"
 }
 
 resource "google_iam_workload_identity_pool_provider" "okd_provider" {
   project = data.google_project.wif_oidc_public.project_id
-  display_name                       = "${var.okd_wif_provider}"
+  display_name                       = var.okd_wif_provider
   description                        = "OKD Workload Identity Federation Provider"
   workload_identity_pool_id          = google_iam_workload_identity_pool.okd_pool.workload_identity_pool_id
-  workload_identity_pool_provider_id = "${var.okd_wif_provider}"
+  workload_identity_pool_provider_id = var.okd_wif_provider
   attribute_mapping = {
       "google.subject" = "assertion.sub"
   }

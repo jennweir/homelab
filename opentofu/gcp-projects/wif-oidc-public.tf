@@ -1,6 +1,6 @@
 resource "google_project" "wif_oidc_public" {
-  name                = "${var.wif_oidc_public_project_name}"
-  project_id          = "${var.wif_oidc_public_project_id}"
+  name                = var.wif_oidc_public_project_name
+  project_id          = var.wif_oidc_public_project_id
   org_id              = data.google_organization.org.org_id
   billing_account     = data.google_billing_account.billing.id
   auto_create_network = false

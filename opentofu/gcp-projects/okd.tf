@@ -1,6 +1,6 @@
 resource "google_project" "okd" {
-  name                = "${var.okd_project_name}"
-  project_id          = "${var.okd_project_id}"
+  name                = var.okd_project_name
+  project_id          = var.okd_project_id
   org_id              = data.google_organization.org.org_id
   billing_account     = data.google_billing_account.billing.id
   auto_create_network = false
@@ -84,6 +84,14 @@ resource "google_project_iam_member" "secret_viewer_okd" {
   
   project = google_project.okd.project_id
   role = "roles/secretmanager.viewer"
+  member = "user:${each.value}"
+}
+
+resource "google_project_iam_member" "wif_pool_viewer_okd" {
+  for_each = toset([var.user1])
+  
+  project = var.wif_oidc_public_project_id
+  role = "roles/iam.workloadIdentityPoolViewer"
   member = "user:${each.value}"
 }
 

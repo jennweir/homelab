@@ -7,7 +7,7 @@ resource "google_project_service" "cloud_dns" {
 resource "google_dns_managed_zone" "okd" {
   name        = "okd"
   project     = data.google_project.okd.project_id
-  dns_name    = "${var.okd_dns_name}"
+  dns_name    = var.okd_dns_name
   description = "okd homelab dns"
 
   cloud_logging_config {

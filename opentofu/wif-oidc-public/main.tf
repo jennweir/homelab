@@ -1,5 +1,5 @@
 data "google_project" "wif_oidc_public" {
-  project_id = "${var.wif_oidc_public_project_id}"
+  project_id = var.wif_oidc_public_project_id
 }
 
 resource "google_storage_bucket" "wif_oidc_tf_bucket" {
