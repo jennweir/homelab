@@ -1,6 +1,8 @@
 apiVersion: metal3.io/v1alpha1
 kind: BareMetalHost
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
   labels:
     installer.openshift.io/role: control-plane
   name: okd-1
