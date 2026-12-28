@@ -28,6 +28,16 @@ variable "okd_project_name" {
   type        = string
 }
 
+variable "wif_oidc_public_project_id" {
+  description = "Project ID suffix."
+  type        = string
+}
+
+variable "wif_oidc_public_project_name" {
+  description = "Project name."
+  type        = string
+}
+
 variable "billing_id" {
   description = "GCP billing account ID."
   type        = string
