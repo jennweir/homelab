@@ -23,14 +23,14 @@ Hardware specifications and architectural diagrams can be found in this homelab 
 ## Platform Type `baremetal` Inception
 
 ```sh
-./okd/baremetal-inception.sh
+./okd/create-baremetal-iso.sh
 ```
 
-The script downloads the OKD release tools into a temporary work directory, verifies their checksums, injects the pull secret and SSH public key into a copy of `okd/config-templates/`, and prints the work directory path on completion.
+The script downloads the OKD release tools into a temporary work directory, verifies their checksums, copies `okd/install-config.yaml` and `okd/agent-config.yaml` into it, injects the pull secret and SSH public key, and prints the work directory path on completion.
 
 ### Copy generated agent-based installer image to USBs
 
-Use the `AGENT ISO` path printed by `baremetal-inception.sh`.
+Use the `AGENT ISO` path printed by `create-baremetal-iso.sh`.
 
 ```sh
 # Linux
@@ -48,7 +48,7 @@ diskutil eject /dev/diskN
 
 ### Watch install after booting from usb
 
-Use the work directory path printed by `baremetal-inception.sh` (referred to as `$WORK_DIR` below).
+Use the work directory path printed by `create-baremetal-iso.sh` (referred to as `$WORK_DIR` below).
 
 ```sh
 "$WORK_DIR/openshift-install" --dir="${WORK_DIR}/config" agent wait-for bootstrap-complete

@@ -5,8 +5,8 @@ set -o pipefail
 shopt -s failglob
 
 OKD_RELEASE="5.0.0-okd-scos.10"
-CONFIG_TEMPLATE_DIR="./okd/config-templates"
-INSTALL_CONFIG_TEMPLATE="${CONFIG_TEMPLATE_DIR}/install-config.yaml"
+INSTALL_CONFIG_TEMPLATE="./okd/install-config.yaml"
+AGENT_CONFIG_TEMPLATE="./okd/agent-config.yaml"
 PULL_SECRET_FILE="./okd/pull-secret.txt"
 SSH_KEY="${HOME}/.ssh/okd-cluster-key"
 RELEASE_URL="https://github.com/okd-project/okd/releases/download/${OKD_RELEASE}"
@@ -52,19 +52,24 @@ case "${response}" in
     *) exit 1 ;;
 esac
 
-mkdir -p "${CONFIG_DIR}"
-cp "${CONFIG_TEMPLATE_DIR}/"*.yaml "${CONFIG_DIR}/"
+if [[ ! -f "${INSTALL_CONFIG_TEMPLATE}" || ! -f "${AGENT_CONFIG_TEMPLATE}" ]]; then
+    printf 'Error: Missing %s or %s. Exiting.\n' "${INSTALL_CONFIG_TEMPLATE}" "${AGENT_CONFIG_TEMPLATE}" >&2
+    exit 1
+fi
 
-if [[ -f "${INSTALL_CONFIG_TEMPLATE}" && -f "${PULL_SECRET_FILE}" ]]; then
-    echo "Creating ${CONFIG_DIR}/install-config.yaml from template..."
-    echo "Replacing pull secret with contents from ${PULL_SECRET_FILE}..."
+echo "Copying ${INSTALL_CONFIG_TEMPLATE} and ${AGENT_CONFIG_TEMPLATE} to ${CONFIG_DIR}/..."
+mkdir -p "${CONFIG_DIR}"
+cp "${INSTALL_CONFIG_TEMPLATE}" "${AGENT_CONFIG_TEMPLATE}" "${CONFIG_DIR}/"
+
+if [[ -f "${PULL_SECRET_FILE}" ]]; then
+    echo "Replacing pull secret in ${CONFIG_DIR}/install-config.yaml with contents from ${PULL_SECRET_FILE}..."
     PULL_SECRET="$(jq -c . "${PULL_SECRET_FILE}")"
     export PULL_SECRET
     yq -i '.pullSecret = strenv(PULL_SECRET)' "${CONFIG_DIR}/install-config.yaml"
     unset PULL_SECRET
     echo "Pull secret replaced successfully."
 else
-    printf 'Error: Either %s or %s is missing. Exiting.\n' "${INSTALL_CONFIG_TEMPLATE}" "${PULL_SECRET_FILE}" >&2
+    printf 'Error: Pull secret file %s is missing. Exiting.\n' "${PULL_SECRET_FILE}" >&2
     exit 1
 fi
 
