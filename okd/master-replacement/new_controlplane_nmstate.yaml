@@ -1,0 +1,62 @@
+interfaces:
+  - name: enp1s0f0np0
+    type: ethernet
+    state: up
+    mtu: 9000
+  - name: enp1s0f1np1
+    type: ethernet
+    state: up
+    mtu: 9000
+  - name: enp1s0f2np2
+    type: ethernet
+    state: up
+    mtu: 9000
+  - name: enp1s0f3np3
+    type: ethernet
+    state: up
+    mtu: 9000
+  - name: bond0
+    type: bond
+    state: up
+    mtu: 9000
+    mac-address: 98:b7:85:25:a7:db
+    ipv4:
+      enabled: true
+      address:
+        - ip: 10.151.10.11
+          prefix-length: 24
+      dhcp: false
+    ipv6:
+      enabled: true
+      address:
+        - ip: fd1e:b788:e63c:10::11
+          prefix-length: 64
+      dhcp: false
+      autoconf: false
+    link-aggregation:
+      mode: 802.3ad
+      options:
+        ad_select: bandwidth
+        lacp_rate: fast
+        miimon: 100
+        xmit_hash_policy: layer3+4
+      port:
+        - enp1s0f0np0
+        - enp1s0f1np1
+        - enp1s0f2np2
+        - enp1s0f3np3
+dns-resolver:
+  config:
+    server:
+      - 10.151.10.1
+      - fd1e:b788:e63c:10::1
+routes:
+  config:
+    - destination: 0.0.0.0/0
+      next-hop-address: 10.151.10.1
+      next-hop-interface: bond0
+      table-id: 254
+    - destination: ::/0
+      next-hop-address: fd1e:b788:e63c:10::1
+      next-hop-interface: bond0
+      table-id: 254

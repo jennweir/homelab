@@ -1,7 +1,3 @@
-data "google_project" "okd" {
-  project_id = "${var.okd_project_id}"
-}
-
 resource "google_project_service" "cloud_dns" {
   project = data.google_project.okd.project_id
   service = "dns.googleapis.com"

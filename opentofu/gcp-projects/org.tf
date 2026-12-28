@@ -14,17 +14,26 @@ resource "google_project" "org" {
   auto_create_network = false
 }
 
-resource "google_storage_bucket" "org-tf-bucket" {
+resource "google_organization_iam_member" "orgpolicy_admin" {
+  for_each = toset([var.user1])
+
+  org_id = data.google_organization.org.org_id
+  role = "roles/orgpolicy.policyAdmin"
+  member = "user:${each.value}"
+}
+
+resource "google_storage_bucket" "org_tf_bucket" {
   name          = "tf-state-${resource.google_project.org.name}-${var.bucket_id}"
   location      = "us-central1"
   project       = resource.google_project.org.project_id
-  force_destroy = true
+  force_destroy = false
 
   public_access_prevention    = "enforced"
   uniform_bucket_level_access = true
 }
 
-resource "google_project_iam_member" "project_org_browser" {
+# Readonly Access ----------------------------------------------------
+resource "google_project_iam_member" "project_browser_org" {
   for_each = toset([var.user1, var.user2, var.user3])
 
   project = google_project.org.project_id
@@ -32,7 +41,7 @@ resource "google_project_iam_member" "project_org_browser" {
   member  = "user:${each.value}"
 }
 
-resource "google_project_iam_member" "storage_objects_get" {
+resource "google_project_iam_member" "storage_viewer_org" {
   for_each = toset([var.user1, var.user2, var.user3])
 
   project = google_project.org.project_id
