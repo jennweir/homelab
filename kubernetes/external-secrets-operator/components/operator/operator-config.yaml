@@ -1,0 +1,87 @@
+apiVersion: operator.external-secrets.io/v1alpha1
+kind: OperatorConfig
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+  name: external-secrets
+  namespace: external-secrets-operator
+spec:
+  certController:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 72Mi
+      limits:
+        cpu: 50m
+        memory: 256Mi
+    create: true
+    fullnameOverride: ""
+    nameOverride: ""
+    priorityClassName: ""
+    prometheus:
+      enabled: false
+      service:
+        port: 8080
+    rbac:
+      create: true
+    requeueInterval: 5m
+    serviceAccount:
+      create: true
+      name: ""
+  concurrent: 1
+  controllerClass: ""
+  crds:
+    createClusterExternalSecret: true
+    createClusterSecretStore: true
+  createOperator: true
+  fullnameOverride: ""
+  resources:
+    requests:
+      cpu: 50m
+      memory: 72Mi
+    limits:
+      cpu: 50m
+      memory: 144Mi
+  installCRDs: false
+  leaderElect: false
+  nameOverride: ""
+  priorityClassName: ""
+  processClusterExternalSecret: true
+  processClusterStore: true
+  prometheus:
+    enabled: false
+    service:
+      port: 8080
+  rbac:
+    create: true
+  replicaCount: 2
+  scopedNamespace: ""
+  scopedRBAC: false
+  serviceAccount:
+    create: true
+    name: ""
+  webhook:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 72Mi
+      limits:
+        cpu: 50m
+        memory: 144Mi
+    certCheckInterval: 5m
+    certDir: /tmp/certs
+    create: true
+    fullnameOverride: ""
+    nameOverride: ""
+    priorityClassName: ""
+    prometheus:
+      enabled: false
+      service:
+        port: 8080
+    rbac:
+      create: true
+    replicaCount: 2
+    serviceAccount:
+      create: true
+      name: ""

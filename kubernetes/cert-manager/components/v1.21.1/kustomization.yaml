@@ -8,7 +8,6 @@ resources:
   - deployment-cert-manager-webhook.yaml
   - deployment-cert-manager.yaml
   - mutatingwebhookconfiguration.yaml
-  - namespace.yaml
   - role.yaml
   - rolebinding.yaml
   - service.yaml
