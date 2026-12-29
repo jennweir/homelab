@@ -18,13 +18,18 @@ variable "okd_dns_name" {
   type        = string
 }
 
-variable "wif_oidc_public_project_id" {
-  description = "Project ID suffix."
+variable "okd_wif_pool" {
+  description = "OKD workload identity federation pool."
   type        = string
 }
 
-variable "okd_wif_pool" {
-  description = "OKD workload identity federation pool."
+variable "okd_wif_provider" {
+  description = "OKD workload identity federation provider."
+  type        = string
+}
+
+variable "okd_wif_oidc_issuer_bucket" {
+  description = "Public bucket hosting the OKD OIDC issuer endpoint."
   type        = string
 }
 

@@ -5,6 +5,7 @@ resources:
   - clusterrolebinding.yaml
   - customresourcedefinition.yaml
   - deployment.yaml
+  - pdb.yaml
   - role.yaml
   - rolebinding.yaml
   - secret.yaml
