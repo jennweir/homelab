@@ -18,4 +18,3 @@ spec:
   replicas: 2
   tuningOptions:
     reloadInterval: 0s
-  unsupportedConfigOverrides: null
