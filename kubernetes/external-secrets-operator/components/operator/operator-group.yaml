@@ -3,5 +3,7 @@ kind: OperatorGroup
 metadata:
   name: external-secrets-operator
   namespace: external-secrets-operator
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
 spec:
   upgradeStrategy: Default
