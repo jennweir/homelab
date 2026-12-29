@@ -1,10 +1,15 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../base
-  - ../../components
-  - ../../operator/olm-v0/v0.18.0
-  - backendtlspolicy.yaml
-  - certificate.yaml
-  - listenerset.yaml
-  - httproute.yaml
+  - ../../components/argocd
+  - ../../components/operator/olm-v0/v0.18.0
+patches:
+  - target:
+      group: argoproj.io
+      version: v1alpha1
+      kind: Application
+      name: argocd-applications
+    patch: |-
+      - op: replace
+        path: /spec/source/path
+        value: kubernetes/argocd/overlays/k8s/applications
