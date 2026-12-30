@@ -8,7 +8,7 @@ metadata:
 spec:
   destination:
     server: https://kubernetes.default.svc
-    namespace: argocd
+    namespace: argocd-operator
   project: default
   source:
     repoURL: https://github.com/jennweir/HomeLab.git
