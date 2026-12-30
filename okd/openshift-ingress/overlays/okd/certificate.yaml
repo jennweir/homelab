@@ -7,6 +7,12 @@ metadata:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
 spec:
   secretName: console-tls-cert
+  duration: 1080h #45d
+  renewBeforePercentage: 50
+  privateKey:
+    rotationPolicy: Always
+    algorithm: ECDSA
+    size: 256
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
