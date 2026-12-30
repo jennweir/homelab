@@ -3,13 +3,14 @@ kind: Kustomization
 resources:
   - ../../components/argocd
   - ../../components/operator/olm-v0/v0.18.0
+  - ./applications
 patches:
-  - target:
-      group: argoproj.io
-      version: v1alpha1
-      kind: Application
-      name: argocd-applications
-    patch: |-
+  - patch: |-
       - op: replace
         path: /spec/source/path
         value: kubernetes/argocd/overlays/k8s/applications
+    target:
+      group: argoproj.io
+      kind: Application
+      name: argocd-applications
+      version: v1alpha1

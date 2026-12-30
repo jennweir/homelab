@@ -5,22 +5,21 @@ resources:
   - ../../components
   - ../../components/operator
 patches:
-  - target:
-      group: ""
-      version: v1
-      kind: Namespace
-      name: metallb-system
-    patch: |-
+  - patch: |-
       - op: add
         path: /metadata/labels/openshift.io~1cluster-monitoring
         value: "true"
-  - target:
-      group: metallb.io
-      version: v1beta1
-      kind: IPAddressPool
-      name: metallb-pool
-    patch: |-
+    target:
+      kind: Namespace
+      name: metallb-system
+      version: v1
+  - patch: |-
       - op: replace
         path: /spec/addresses
         value:
           - 10.151.16.0/24
+    target:
+      group: metallb.io
+      kind: IPAddressPool
+      name: metallb-pool
+      version: v1beta1

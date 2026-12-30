@@ -2,13 +2,13 @@ kind: Application
 apiVersion: argoproj.io/v1alpha1
 metadata:
   name: argocd-applications
-  namespace: placeholder
+  namespace: namespace-placeholder
   annotations:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
 spec:
   destination:
     server: https://kubernetes.default.svc
-    namespace: placeholder
+    namespace: namespace-placeholder
   project: default
   source:
     repoURL: https://github.com/jennweir/HomeLab.git

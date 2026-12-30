@@ -8,7 +8,7 @@ metadata:
 spec:
   destination:
     server: https://kubernetes.default.svc
-    namespace: main
+    namespace: olmv1-system
   project: default
   source:
     repoURL: https://github.com/jennweir/homelab.git
