@@ -1,18 +1,18 @@
 kind: Application
 apiVersion: argoproj.io/v1alpha1
 metadata:
-  name: rook-ceph
+  name: operator-lifecycle-manager
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
 spec:
   destination:
     server: https://kubernetes.default.svc
-    namespace: rook-ceph
+    namespace: olmv1-system
   project: default
   source:
     repoURL: https://github.com/jennweir/homelab.git
-    path: kubernetes/rook-ceph/overlays/k8s
+    path: kubernetes/operator-lifecycle-manager/overlays/k8s
     targetRevision: main
   syncPolicy:
     retry:

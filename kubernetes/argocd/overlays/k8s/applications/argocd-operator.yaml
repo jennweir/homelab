@@ -1,7 +1,7 @@
 kind: Application
 apiVersion: argoproj.io/v1alpha1
 metadata:
-  name: argocd-applications
+  name: argocd-operator
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
@@ -11,8 +11,8 @@ spec:
     namespace: argocd-operator
   project: default
   source:
-    repoURL: https://github.com/jennweir/HomeLab.git
-    path: kubernetes/argocd/applications
+    repoURL: https://github.com/jennweir/homelab.git
+    path: kubernetes/argocd/overlays/k8s
     targetRevision: main
   syncPolicy:
     automated:
