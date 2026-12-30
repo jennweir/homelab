@@ -3,5 +3,7 @@ kind: OperatorGroup
 metadata:
   name: metallb-operator
   namespace: metallb-system
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
 spec:
   upgradeStrategy: Default
