@@ -15,7 +15,7 @@ spec:
   config:
     env:
       - name: ARGOCD_CLUSTER_CONFIG_NAMESPACES
-        value: platform-argocd,apps-argocd
+        value: argocd-platform,argocd-tenancy
       - name: DISABLE_DEFAULT_ARGOCD_INSTANCE
         value: "true"
     resources:
