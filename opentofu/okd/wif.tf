@@ -28,3 +28,16 @@ resource "google_service_account_iam_member" "cert_manager_wif_binding" {
   role               = "roles/iam.workloadIdentityUser"
   member             = "principal://iam.googleapis.com/projects/${data.google_project.okd.number}/locations/global/workloadIdentityPools/${google_iam_workload_identity_pool.okd_pool.workload_identity_pool_id}/subject/system:serviceaccount:cert-manager:cert-manager"
 }
+
+# argocd gitops --------------------------------------------------------------------------
+resource "google_service_account_iam_member" "argocd_platform_wif_binding" {
+  service_account_id = "projects/${data.google_project.okd.project_id}/serviceAccounts/${google_service_account.argocd_platform_okd.email}"
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "principal://iam.googleapis.com/projects/${data.google_project.okd.number}/locations/global/workloadIdentityPools/${google_iam_workload_identity_pool.okd_pool.workload_identity_pool_id}/subject/system:serviceaccount:argocd-platform:argocd-repo-server"
+}
+
+resource "google_service_account_iam_member" "argocd_tenancy_wif_binding" {
+  service_account_id = "projects/${data.google_project.okd.project_id}/serviceAccounts/${google_service_account.argocd_tenancy_okd.email}"
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "principal://iam.googleapis.com/projects/${data.google_project.okd.number}/locations/global/workloadIdentityPools/${google_iam_workload_identity_pool.okd_pool.workload_identity_pool_id}/subject/system:serviceaccount:argocd-tenancy:argocd-repo-server"
+}

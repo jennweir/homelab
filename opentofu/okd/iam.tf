@@ -28,3 +28,16 @@ resource "google_project_iam_member" "dns_solver_rolebinding_okd" {
     role    = "projects/${data.google_project.okd.project_id}/roles/${google_project_iam_custom_role.dns_solver_role_okd.role_id}"
     member  = "serviceAccount:${google_service_account.dns_solver_okd.email}"
 }
+
+# argocd gitops --------------------------------------------------------------------------\
+resource "google_service_account" "argocd_platform_okd" {
+    account_id   = var.argocd_platform_okd
+    display_name = "OKD ArgoCD Platform SA"
+    project      = data.google_project.okd.project_id
+}
+
+resource "google_service_account" "argocd_tenancy_okd" {
+    account_id   = var.argocd_tenancy_okd
+    display_name = "OKD ArgoCD Tenancy SA"
+    project      = data.google_project.okd.project_id
+}

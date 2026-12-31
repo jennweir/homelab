@@ -7,5 +7,6 @@ metadata:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
 spec:
   avoidBuggyIPs: true # skip .0 and .255
+  autoAssign: false
   addresses:
     - ip-addr-pool

@@ -42,3 +42,13 @@ variable "dns_solver_role_okd" {
   description = "DNS solver OKD role."
   type        = string
 }
+
+variable "argocd_platform_okd" {
+  description = "OKD ArgoCD Platform SA."
+  type        = string
+}
+
+variable "argocd_tenancy_okd" {
+  description = "OKD ArgoCD Tenancy SA."
+  type        = string
+}

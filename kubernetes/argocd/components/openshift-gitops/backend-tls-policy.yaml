@@ -11,7 +11,7 @@ spec:
       name: argocd-server
       group: ""
   validation:
-    hostname: argocd-server.argocd.svc.cluster.local
+    hostname: argocd-server.argocd-platform.svc.cluster.local
     wellKnownCACertificates: System
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -27,5 +27,5 @@ spec:
       name: argocd-server
       group: ""
   validation:
-    hostname: argocd-server.argocd.svc.cluster.local
+    hostname: argocd-server.argocd-tenancy.svc.cluster.local
     wellKnownCACertificates: System

@@ -18,6 +18,7 @@ patches:
         path: /spec/addresses
         value:
           - 10.151.16.0/24
+          - fd1e:b788:e63c:16::/120
     target:
       group: metallb.io
       kind: IPAddressPool

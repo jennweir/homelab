@@ -7,8 +7,8 @@ metadata:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
 spec:
   parentRef:
-    name: web-gateway
-    namespace: gateway-infra
+    name: https-gateway
+    namespace: openshift-ingress
     kind: Gateway
     group: gateway.networking.k8s.io
   listeners:
@@ -33,8 +33,8 @@ metadata:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
 spec:
   parentRef:
-    name: web-gateway
-    namespace: gateway-infra
+    name: https-gateway
+    namespace: openshift-ingress
     kind: Gateway
     group: gateway.networking.k8s.io
   listeners:

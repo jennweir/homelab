@@ -5,7 +5,7 @@ metadata:
 resources:
   - ../../base
   - ../../components
-  - backendtlspolicy.yaml
+  - backend-tls-policy.yaml
   - certificate.yaml
   - httproute.yaml
   - listenerset.yaml

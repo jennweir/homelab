@@ -18,6 +18,7 @@ secret
 pull-secret.txt
 credentials.json
 gcp-wif-config.json
+gcp-wif-config-*.json
 
 *.crt
 *.key
