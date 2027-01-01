@@ -131,9 +131,8 @@ spec:
         cpu: 125m
         memory: 128Mi
     route:
-      enabled: true
-      tls:
-        termination: passthrough
+      enabled: false
+      insecure: false
     service:
       type: ""
   grafana:
@@ -286,9 +285,8 @@ spec:
         cpu: 125m
         memory: 128Mi
     route:
-      enabled: true
-      tls:
-        termination: passthrough
+      enabled: false
+      insecure: false
     service:
       type: ""
   grafana:

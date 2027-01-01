@@ -7,7 +7,7 @@ data:
   service: |
     metadata:
       annotations:
-        metallb.io/loadBalancerIPs: "10.151.16.1,fd1e:b788:e63c:16::1"
+        metallb.io/loadBalancerIPs: "10.151.16.10,fd1e:b788:e63c:16::10"
     spec:
       externalTrafficPolicy: Local
       internalTrafficPolicy: Cluster
@@ -17,6 +17,7 @@ data:
       minAvailable: 2
   deployment: |
     spec:
+      replicas: 3
       template:
         spec:
           nodeSelector:

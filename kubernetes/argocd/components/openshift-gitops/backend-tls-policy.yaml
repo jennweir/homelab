@@ -11,8 +11,11 @@ spec:
       name: argocd-server
       group: ""
   validation:
+    caCertificateRefs:
+      - group: ""
+        kind: ConfigMap
+        name: argocd-ca
     hostname: argocd-server.argocd-platform.svc.cluster.local
-    wellKnownCACertificates: System
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: BackendTLSPolicy
@@ -27,5 +30,8 @@ spec:
       name: argocd-server
       group: ""
   validation:
+    caCertificateRefs:
+      - group: ""
+        kind: ConfigMap
+        name: argocd-ca
     hostname: argocd-server.argocd-tenancy.svc.cluster.local
-    wellKnownCACertificates: System
