@@ -11,5 +11,5 @@ resources:
   - namespace.yaml
   - networkpolicy.yaml
   - olmconfig.yaml
-  - operatorgroup.yaml
+  - operator-group.yaml
   - serviceaccount.yaml

@@ -1,0 +1,51 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: argocd-platform
+  namespace: argocd-platform
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  parentRef:
+    name: https-gateway
+    namespace: openshift-ingress
+    kind: Gateway
+    group: gateway.networking.k8s.io
+  listeners:
+    - name: argocd-platform-https
+      protocol: HTTPS
+      port: 443
+      hostname: "argocd.okd.homelab.jenniferpweir.com"
+      allowedRoutes:
+        namespaces:
+          from: Same
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: argocd-platform
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: argocd-tenancy
+  namespace: argocd-tenancy
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  parentRef:
+    name: https-gateway
+    namespace: openshift-ingress
+    kind: Gateway
+    group: gateway.networking.k8s.io
+  listeners:
+    - name: argocd-tenancy-https
+      protocol: HTTPS
+      port: 443
+      hostname: "argocd-tenancy.okd.homelab.jenniferpweir.com"
+      allowedRoutes:
+        namespaces:
+          from: Same
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: argocd-tenancy

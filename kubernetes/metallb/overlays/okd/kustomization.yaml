@@ -18,8 +18,39 @@ patches:
         path: /spec/addresses
         value:
           - 10.151.16.0/24
+          - fd1e:b788:e63c:16::/120
     target:
       group: metallb.io
       kind: IPAddressPool
       name: metallb-pool
       version: v1beta1
+  - patch: |-
+      - op: replace
+        path: /spec/myASN
+        value: 65004
+      - op: replace
+        path: /spec/peerASN
+        value: 65003
+      - op: replace
+        path: /spec/peerAddress
+        value: 10.151.10.1
+    target:
+      group: metallb.io
+      kind: BGPPeer
+      name: udm-ipv4
+      version: v1beta2
+  - patch: |-
+      - op: replace
+        path: /spec/myASN
+        value: 65004
+      - op: replace
+        path: /spec/peerASN
+        value: 65003
+      - op: replace
+        path: /spec/peerAddress
+        value: fd1e:b788:e63c:10::1
+    target:
+      group: metallb.io
+      kind: BGPPeer
+      name: udm-ipv6
+      version: v1beta2

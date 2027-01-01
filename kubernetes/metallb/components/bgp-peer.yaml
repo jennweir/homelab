@@ -1,0 +1,20 @@
+# Placeholder values — patched per cluster/pair in overlays/<target>/kustomization.yaml
+apiVersion: metallb.io/v1beta2
+kind: BGPPeer
+metadata:
+  name: udm-ipv4
+  namespace: metallb-system
+spec:
+  myASN: 0
+  peerASN: 0
+  peerAddress: udm-gateway-ipv4-placeholder
+---
+apiVersion: metallb.io/v1beta2
+kind: BGPPeer
+metadata:
+  name: udm-ipv6
+  namespace: metallb-system
+spec:
+  myASN: 0
+  peerASN: 0
+  peerAddress: udm-gateway-ipv6-placeholder

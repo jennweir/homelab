@@ -1,0 +1,309 @@
+# 2 ArgoCD instances: argocd-platform and argocd-tenancy
+kind: ArgoCD
+apiVersion: argoproj.io/v1beta1
+metadata:
+  name: argocd
+  namespace: argocd-platform
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+  labels:
+    app.kubernetes.io/instance: argocd-platform
+spec:
+  defaultClusterScopedRoleDisabled: true
+  applicationInstanceLabelKey: argocd.argoproj.io/platform-instance
+  resourceTrackingMethod: annotation+label
+  notifications:
+    enabled: true
+    replicas: 1
+    resources:
+      limits:
+        cpu: 20m
+        memory: 196Mi
+      requests:
+        cpu: 5m
+        memory: 96Mi
+  monitoring:
+    enabled: true
+  controller:
+    resources:
+      limits:
+        cpu: 400m
+        memory: 2048Mi
+      requests:
+        cpu: 200m
+        memory: 1024Mi
+  ha:
+    enabled: false
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 250m
+        memory: 128Mi
+  redis:
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+  repo:
+    replicas: 2
+    resources:
+      limits:
+        cpu: 200m
+        memory: 512Mi
+      requests:
+        cpu: 50m
+        memory: 256Mi
+    serviceaccount: argocd-repo-server
+    mountsatoken: true
+    sidecarContainers:
+      - name: avp-kustomize
+        image: registry.access.redhat.com/ubi10/ubi:1797916283@sha256:ed981255cbea5a1bab30f599846805f28e16c15eb56a8c3d780978cf2fa0c552
+        imagePullPolicy: IfNotPresent
+        command:
+          - /var/run/argocd/argocd-cmp-server
+        env:
+          - name: AVP_TYPE
+            value: gcpsecretmanager
+          - name: GOOGLE_APPLICATION_CREDENTIALS
+            value: /var/run/secret/google/credentials.json
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 128Mi
+        volumeMounts:
+          - mountPath: /var/run/secret/google
+            name: google-creds
+            readOnly: true
+          - mountPath: /var/run/secrets/openshift/serviceaccount
+            name: bound-sa-token
+            readOnly: true
+          - mountPath: /var/run/argocd
+            name: var-files
+          - mountPath: /home/argocd/cmp-server/plugins
+            name: plugins
+          - mountPath: /home/argocd/cmp-server/config/plugin.yaml
+            subPath: avp-kustomize.yaml
+            name: cmp-plugin
+          - mountPath: /tmp
+            name: tmp
+    volumes:
+      - name: google-creds
+        configMap:
+          name: google-creds
+          defaultMode: 420
+          items:
+            - key: gcp-wif-config-argocd-platform.json
+              path: credentials.json
+      - name: bound-sa-token
+        projected:
+          sources:
+            - serviceAccountToken:
+                audience: openshift
+                expirationSeconds: 3600
+                path: token
+      - configMap:
+          name: cmp-plugin
+        name: cmp-plugin
+  server:
+    replicas: 2
+    host: argocd.okd.homelab.jenniferpweir.com
+    autoscale:
+      enabled: false
+    grpc:
+      ingress:
+        enabled: false
+    ingress:
+      enabled: false
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 125m
+        memory: 128Mi
+    route:
+      enabled: false
+      insecure: false
+    service:
+      type: ""
+  grafana:
+    enabled: false
+  prometheus:
+    enabled: false
+  initialSSHKnownHosts: {}
+  # disableAdmin: true
+  # usersAnonymousEnabled: false
+  # sso:
+  #   dex:
+  #     resources:
+  #       limits:
+  #         cpu: 500m
+  #         memory: 256Mi
+  #       requests:
+  #         cpu: 250m
+  #         memory: 128Mi
+  #   provider: dex
+---
+kind: ArgoCD
+apiVersion: argoproj.io/v1beta1
+metadata:
+  name: argocd
+  namespace: argocd-tenancy
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+  labels:
+    app.kubernetes.io/instance: argocd-tenancy
+spec:
+  defaultClusterScopedRoleDisabled: true
+  applicationInstanceLabelKey: argocd.argoproj.io/tenancy-instance
+  resourceTrackingMethod: annotation+label
+  notifications:
+    enabled: true
+    replicas: 1
+    resources:
+      limits:
+        cpu: 20m
+        memory: 196Mi
+      requests:
+        cpu: 5m
+        memory: 96Mi
+  monitoring:
+    enabled: true
+  controller:
+    resources:
+      limits:
+        cpu: 400m
+        memory: 2048Mi
+      requests:
+        cpu: 200m
+        memory: 1024Mi
+  ha:
+    enabled: false
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 250m
+        memory: 128Mi
+  redis:
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+  repo:
+    replicas: 2
+    resources:
+      limits:
+        cpu: 200m
+        memory: 512Mi
+      requests:
+        cpu: 50m
+        memory: 256Mi
+    serviceaccount: argocd-repo-server
+    mountsatoken: true
+    sidecarContainers:
+      - name: avp-kustomize
+        image: registry.access.redhat.com/ubi10/ubi:1797916283@sha256:ed981255cbea5a1bab30f599846805f28e16c15eb56a8c3d780978cf2fa0c552
+        imagePullPolicy: IfNotPresent
+        command:
+          - /var/run/argocd/argocd-cmp-server
+        env:
+          - name: AVP_TYPE
+            value: gcpsecretmanager
+          - name: GOOGLE_APPLICATION_CREDENTIALS
+            value: /var/run/secret/google/credentials.json
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 128Mi
+        volumeMounts:
+          - mountPath: /var/run/secret/google
+            name: google-creds
+            readOnly: true
+          - mountPath: /var/run/secrets/openshift/serviceaccount
+            name: bound-sa-token
+            readOnly: true
+          - mountPath: /var/run/argocd
+            name: var-files
+          - mountPath: /home/argocd/cmp-server/plugins
+            name: plugins
+          - mountPath: /home/argocd/cmp-server/config/plugin.yaml
+            subPath: avp-kustomize.yaml
+            name: cmp-plugin
+          - mountPath: /tmp
+            name: tmp
+    volumes:
+      - name: google-creds
+        configMap:
+          name: google-creds
+          defaultMode: 420
+          items:
+            - key: gcp-wif-config-argocd-tenancy.json
+              path: credentials.json
+      - name: bound-sa-token
+        projected:
+          sources:
+            - serviceAccountToken:
+                audience: openshift
+                expirationSeconds: 3600
+                path: token
+      - configMap:
+          name: cmp-plugin
+        name: cmp-plugin
+  server:
+    replicas: 2
+    host: argocd-tenancy.okd.homelab.jenniferpweir.com
+    autoscale:
+      enabled: false
+    grpc:
+      ingress:
+        enabled: false
+    ingress:
+      enabled: false
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 125m
+        memory: 128Mi
+    route:
+      enabled: false
+      insecure: false
+    service:
+      type: ""
+  grafana:
+    enabled: false
+  prometheus:
+    enabled: false
+  initialSSHKnownHosts: {}
+  # disableAdmin: true
+  # usersAnonymousEnabled: false
+  # sso:
+  #   dex:
+  #     resources:
+  #       limits:
+  #         cpu: 500m
+  #         memory: 256Mi
+  #       requests:
+  #         cpu: 250m
+  #         memory: 128Mi
+  #   provider: dex
+---
